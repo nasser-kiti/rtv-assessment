@@ -66,7 +66,7 @@ Enable RTV to track household survey progress and field operations over time acr
 
 ### Data Architecture
 
-`![alt text](image.png)
+`![Data Architecture diagram](assets/images/data_architecture.png)
 
 | Layer | Schema | What it holds | Materialisation |
 |---|---|---|---|
