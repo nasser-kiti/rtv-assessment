@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: dim_survey_cycle
+    description: "Grain: one row per survey cycle."
+    columns:
+      - name: survey_cycle_key
+        tests: [unique, not_null]
+
+  - name: dim_geography
+    description: "Grain: one row per (district, subcounty) + an Unknown member. Region > sub-region > district > subcounty."
+    columns:
+      - name: geography_key
+        tests: [unique, not_null]
+      - name: region_code
+        tests: [not_null]
+
+  - name: dim_time
+    description: "Grain: one row per calendar day between first and last submission."
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+
+  - name: fct_survey_submissions
+    description: "Grain: one row per household per survey cycle, after within-cycle deduplication."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [household_id, survey_cycle_key]
+    columns:
+      - name: household_cycle_key
+        tests: [unique, not_null]
+      - name: survey_cycle_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_survey_cycle')
+                field: survey_cycle_key
+      - name: geography_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_geography')
+                field: geography_key
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: date_key
+      - name: is_completed
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+  - name: rpt_field_operations
+    description: "Grain: one row per survey cycle. Operational KPIs."
+    columns:
+      - name: survey_cycle_key
+        tests: [unique, not_null]
+      - name: dedup_impact_pct
+        tests: &pct
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 0, max_value: 100}
+      - name: duplicate_household_rate_pct
+        tests: *pct
+      - name: missing_location_rate_pct
+        tests: *pct
+      - name: completion_rate_pct
+        tests: *pct
+      - name: consent_rate_pct
+        tests: *pct
+
+  - name: rpt_field_operations_daily
+    description: "Grain: survey cycle x submission date x status."
+
+  - name: rpt_program_summary
+    description: "Grain: metric x cycle x district x month x age band x sex x segment (tidy metrics table)."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [metric_name, survey_cycle_key, district, submission_month,
+                                     hhh_age_band, hhh_sex, segment]
+    columns:
+      - name: metric_name
+        tests:
+          - accepted_values:
+              arguments:
+                values: [completion_rate, consent_rate, completed_and_consented,
+                         households_by_cycles_observed, baseline_retention_rate,
+                         consent_rate_change_pp_baseline_to_year2]
+
+  - name: rpt_longitudinal_cohort
+    description: "Grain: one row per presence pattern across the three cycles."
+    columns:
+      - name: presence_pattern
+        tests: [unique, not_null]
+
+  - name: meta_variable_catalog
+    description: "Grain: one row per conformed field per survey cycle."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [canonical_field, survey_cycle]
+    columns:
+      - name: present_in_export
+        description: Must be true for every mapped field (see assert_core_fields_exist_in_bronze).

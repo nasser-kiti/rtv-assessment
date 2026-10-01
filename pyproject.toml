@@ -1,0 +1,35 @@
+[project]
+name = "rtv-pipeline"
+version = "1.0.0"
+description = "RTV longitudinal household survey pipeline: Bronze ingestion to Databricks, dbt Silver/Gold, Airflow orchestration"
+readme = "README.md"
+authors = [{ name = "Nasser Kiti", email = "kiti.nasser@gmail.com" }]
+requires-python = ">=3.11"   # Airflow image (python3.12)
+dependencies = [
+    "pandas>=2.2,<3",
+    "pyarrow>=17",
+    "beautifulsoup4>=4.12",
+    "lxml>=5",
+    "databricks-sdk>=0.40",
+    "databricks-sql-connector[pyarrow]>=4.0",
+    "dbt-core>=1.12.3",
+]
+
+[project.optional-dependencies]
+dbt = ["dbt-databricks==1.12.5"]
+dashboard = ["streamlit>=1.40", "plotly>=5.24"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+rtv-pipeline = "rtv_pipeline.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,54 @@
+canonical_field,survey_cycle,source_column,bronze_column,used_in,transformation
+submission_key,baseline,KEY,key,"silver,gold",as-is (SurveyCTO uuid)
+submission_key,year1,KEY,key,"silver,gold",as-is (SurveyCTO uuid)
+submission_key,year2,KEY,key,"silver,gold",as-is (SurveyCTO uuid)
+submitted_at,baseline,SubmissionDate,submissiondate,"silver,gold",try_to_timestamp with per-cycle format
+submitted_at,year1,SubmissionDate,submissiondate,"silver,gold",try_to_timestamp with per-cycle format
+submitted_at,year2,SubmissionDate,submissiondate,"silver,gold",try_to_timestamp with per-cycle format
+interview_started_at,baseline,starttime,starttime,silver,try_to_timestamp with per-cycle format
+interview_started_at,year1,starttime,starttime,silver,try_to_timestamp with per-cycle format
+interview_started_at,year2,starttime,starttime,silver,try_to_timestamp with per-cycle format
+interview_ended_at,baseline,endtime,endtime,silver,try_to_timestamp with per-cycle format; dedup tie-breaker
+interview_ended_at,year1,endtime,endtime,silver,try_to_timestamp with per-cycle format; dedup tie-breaker
+interview_ended_at,year2,endtime,endtime,silver,try_to_timestamp with per-cycle format; dedup tie-breaker
+duration_seconds,baseline,duration,duration,"silver,gold",try_cast double
+duration_seconds,year1,duration,duration,"silver,gold",try_cast double
+duration_seconds,year2,duration,duration,"silver,gold",try_cast double
+form_version,baseline,formdef_version,formdef_version,silver,normalize_code
+form_version,year1,formdef_version,formdef_version,silver,normalize_code
+form_version,year2,formdef_version,formdef_version,silver,normalize_code
+household_id,baseline,hhid_2,hhid_2,"silver,gold","upper-case, strip whitespace"
+household_id,year1,hhid_2,hhid_2,"silver,gold","upper-case, strip whitespace"
+household_id,year2,hhid_2,hhid_2,"silver,gold","upper-case, strip whitespace"
+household_id_confirmed,baseline,hhid_2_again,hhid_2_again,"silver,gold",equality check with hhid_2 after normalisation
+household_id_confirmed,year1,hhid_2_again,hhid_2_again,"silver,gold",equality check with hhid_2 after normalisation
+household_id_confirmed,year2,hhid_2_again,hhid_2_again,"silver,gold",equality check with hhid_2 after normalisation
+status_code,baseline,status,status,"silver,gold",normalize_code; label via ref_status
+status_code,year1,status,status,"silver,gold",normalize_code; label via ref_status
+status_code,year2,status,status,"silver,gold",normalize_code; label via ref_status
+consent_code,baseline,consent_1,consent_1,"silver,gold",normalize_code; label via form choice list
+consent_code,year1,consent_1,consent_1,"silver,gold",normalize_code; label via form choice list
+consent_code,year2,consent_1,consent_1,"silver,gold",normalize_code; label via form choice list
+district_code,baseline,district,district,silver,normalize_code; form label kept for monitoring only
+district_code,year1,district,district,silver,normalize_code; form label kept for monitoring only
+district_code,year2,district,district,silver,normalize_code; form label kept for monitoring only
+district,baseline,pre_district,pre_district,"silver,gold",initcap; fallback hhid prefix via ref_district
+district,year1,pre_district,pre_district,"silver,gold",initcap; fallback hhid prefix via ref_district
+district,year2,pre_district,pre_district,"silver,gold",initcap; fallback hhid prefix via ref_district
+subcounty,baseline,pre_subcounty,pre_subcounty,"silver,gold","strip district prefix, initcap"
+subcounty,year1,pre_subcounty,pre_subcounty,"silver,gold","strip district prefix, initcap"
+subcounty,year2,pre_subcounty,pre_subcounty,"silver,gold","strip district prefix, initcap"
+parish,baseline,pre_parish,pre_parish,"silver,gold",initcap
+parish,year1,pre_parish,pre_parish,"silver,gold",initcap
+parish,year2,pre_parish,pre_parish,"silver,gold",initcap
+village,baseline,pre_village,pre_village,"silver,gold",initcap
+village,year1,pre_village,pre_village,"silver,gold",initcap
+village,year2,pre_village,pre_village,"silver,gold",initcap
+hhh_age,baseline,hhh_age,hhh_age,"silver,gold",try_cast to int
+hhh_age,year1,hhh_age,hhh_age,"silver,gold",try_cast to int
+hhh_age,year2,hhh_age,hhh_age,"silver,gold",try_cast to int
+hhh_sex,baseline,hhh_sex,hhh_sex,"silver,gold",label via form choice list
+hhh_sex,year1,hhh_sex,hhh_sex,"silver,gold",label via form choice list
+hhh_sex,year2,hhh_sex,hhh_sex,"silver,gold",label via form choice list
+gps_latitude,baseline,GPS-Latitude,gps_latitude,"silver,gold",try_cast double (baseline only)
+gps_longitude,baseline,GPS-Longitude,gps_longitude,"silver,gold",try_cast double (baseline only)

@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_survey__all
+    description: Conformed core fields for every Bronze row (latest batch per cycle).
+    columns:
+      - name: survey_cycle
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['baseline', 'year1', 'year2']
+
+  - name: slv_submissions
+    description: "Grain: one row per valid SurveyCTO submission, before deduplication."
+    columns:
+      - name: submission_key
+        tests: [unique, not_null]
+      - name: household_id
+        tests: [not_null]
+      - name: submitted_at
+        description: NULL means the raw value did not match the cycle's expected format.
+        tests: [not_null]
+      - name: status_code
+        tests:
+          - relationships:
+              arguments:
+                to: ref('ref_status')
+                field: status_code
+      - name: district
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('ref_district')
+                field: district
+      - name: duration_seconds
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+              config:
+                where: "duration_seconds is not null"
+      - name: hhh_age
+        description: Household-head age. Values outside 15-110 are flagged (warn) for field follow-up.
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 15
+                max_value: 110
+              config:
+                severity: warn
+
+  - name: slv_submissions_rejected
+    description: Quarantined Bronze rows with the reason they were rejected.
+
+  - name: slv_household_cycle
+    description: "Grain: one row per household per survey cycle (latest submission kept)."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [household_id, survey_cycle]
+    columns:
+      - name: submission_key
+        tests: [unique, not_null]
+      - name: submissions_in_cycle
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1

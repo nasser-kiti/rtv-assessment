@@ -1,0 +1,9 @@
+# Databricks Apps manifest: deploy with
+#   databricks apps deploy rtv-survey-dashboard --source-code-path <workspace path to /dashboard>
+# Attach the SQL warehouse as an app resource named "sql-warehouse".
+command: ["streamlit", "run", "app.py"]
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: UC_CATALOG
+    value: rtv

@@ -1,0 +1,6 @@
+status_code,status_label,is_completed,form_wording_note
+1,Respondent found,true,"Baseline/Year 1 text ends with a full stop, Year 2 does not; same meaning"
+2,Household moved away,false,
+3,Household not found,false,
+4,Household unavailable,false,
+5,Household (head) has a disability,false,"Year 2 reads household head has a disability; Baseline/Year 1 household has a disability"

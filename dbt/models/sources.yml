@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Append-only Delta tables written by `rtv-pipeline bronze-publish`.
+    database: "{{ env_var('UC_CATALOG', 'rtv') }}"
+    schema: "{{ env_var('UC_BRONZE_SCHEMA', 'bronze') }}"
+    tables:
+      - name: survey_baseline
+        description: Baseline export, every source column as STRING + ingest metadata.
+      - name: survey_year1
+        description: Year 1 export, every source column as STRING + ingest metadata.
+      - name: survey_year2
+        description: Year 2 export, every source column as STRING + ingest metadata.
+      - name: _column_map
+        description: Original header -> Bronze column name, per cycle and ingest batch.
+      - name: _ingest_log
+        description: One row per ingest batch with expected and loaded row counts.

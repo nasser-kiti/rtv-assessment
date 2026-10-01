@@ -1,0 +1,41 @@
+name: rtv_survey
+version: "1.0.0"
+config-version: 2
+profile: rtv_survey
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages", "logs"]
+
+# Layer = folder = schema = tag, so the orchestrator can build one layer at a
+# time with `dbt build --select tag:<layer>` and stop before Gold if any
+# Silver test fails.
+models:
+  rtv_survey:
+    staging:
+      +materialized: view
+      +schema: silver
+      +tags: ["silver"]
+    silver:
+      +materialized: table
+      +schema: silver
+      +tags: ["silver"]
+    gold:
+      +materialized: table
+      +schema: gold
+      +tags: ["gold"]
+    meta:
+      +materialized: table
+      +schema: gold
+      +tags: ["gold"]
+
+seeds:
+  rtv_survey:
+    +schema: reference
+    +tags: ["seed"]
+
+tests:
+  rtv_survey:
+    +severity: error        # default: a failing test stops the pipeline

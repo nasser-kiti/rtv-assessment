@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-10-01T11:09:08+00:00",
+  "healthy": true,
+  "ingest_log": [
+    {
+      "survey_cycle": "baseline",
+      "ingest_id": "afbe9685256f8770",
+      "source_file": "01_baseline.csv",
+      "expected_row_count": 1419,
+      "loaded_row_count": 1419,
+      "source_column_count": 6717,
+      "renamed_column_count": 2304,
+      "status": "loaded",
+      "ingested_at": "2026-10-01T11:00:27.000Z"
+    },
+    {
+      "survey_cycle": "year1",
+      "ingest_id": "c48f69699c2977d1",
+      "source_file": "02_year_one.csv",
+      "expected_row_count": 3920,
+      "loaded_row_count": 3920,
+      "source_column_count": 4518,
+      "renamed_column_count": 2282,
+      "status": "loaded",
+      "ingested_at": "2026-10-01T11:00:29.000Z"
+    },
+    {
+      "survey_cycle": "year2",
+      "ingest_id": "41ebed93eb46b5df",
+      "source_file": "03_year_two.csv",
+      "expected_row_count": 3897,
+      "loaded_row_count": 3897,
+      "source_column_count": 5606,
+      "renamed_column_count": 1343,
+      "status": "loaded",
+      "ingested_at": "2026-10-01T11:00:31.000Z"
+    }
+  ],
+  "field_operations": [
+    {
+      "cycle": "baseline",
+      "raw_rows": 1419,
+      "rejected_rows": 0,
+      "valid_submissions": 1419,
+      "deduplicated_households": 1414,
+      "duplicate_submissions_removed": 5,
+      "dedup_impact_pct": 0.35,
+      "duplicate_household_rate_pct": 0.35,
+      "conflicting_duplicate_households": 3,
+      "household_id_reentry_mismatches": 0,
+      "missing_location_rate_pct": 0.0,
+      "missing_gps_rate_pct": 0.0,
+      "completion_rate_pct": 100.0,
+      "consent_rate_pct": 100.0,
+      "avg_interview_duration_min": 45.8,
+      "median_interview_duration_min": 42.1
+    },
+    {
+      "cycle": "year1",
+      "raw_rows": 3920,
+      "rejected_rows": 2,
+      "valid_submissions": 3918,
+      "deduplicated_households": 3796,
+      "duplicate_submissions_removed": 122,
+      "dedup_impact_pct": 3.11,
+      "duplicate_household_rate_pct": 2.82,
+      "conflicting_duplicate_households": 81,
+      "household_id_reentry_mismatches": 0,
+      "missing_location_rate_pct": 0.0,
+      "missing_gps_rate_pct": null,
+      "completion_rate_pct": 100.0,
+      "consent_rate_pct": 100.0,
+      "avg_interview_duration_min": 50.4,
+      "median_interview_duration_min": 46.9
+    },
+    {
+      "cycle": "year2",
+      "raw_rows": 3897,
+      "rejected_rows": 0,
+      "valid_submissions": 3897,
+      "deduplicated_households": 3852,
+      "duplicate_submissions_removed": 45,
+      "dedup_impact_pct": 1.15,
+      "duplicate_household_rate_pct": 1.14,
+      "conflicting_duplicate_households": 33,
+      "household_id_reentry_mismatches": 0,
+      "missing_location_rate_pct": 0.13,
+      "missing_gps_rate_pct": null,
+      "completion_rate_pct": 100.0,
+      "consent_rate_pct": 100.0,
+      "avg_interview_duration_min": 56.6,
+      "median_interview_duration_min": 53.8
+    }
+  ],
+  "dbt": {
+    "seed": {
+      "counts": {
+        "success": 6,
+        "pass": 11
+      },
+      "attention": []
+    },
+    "silver": {
+      "counts": {
+        "success": 7,
+        "pass": 16,
+        "warn": 2
+      },
+      "attention": [
+        {
+          "node": "dbt_utils_accepted_range_slv_submissions_hhh_age__110__15",
+          "status": "warn",
+          "failures": 2,
+          "message": "Got 2 results, configured to warn if != 0"
+        },
+        {
+          "node": "warn_form_district_code_mismatch",
+          "status": "warn",
+          "failures": 6,
+          "message": "Got 6 results, configured to warn if != 0"
+        }
+      ]
+    },
+    "gold": {
+      "counts": {
+        "success": 9,
+        "pass": 30,
+        "warn": 1
+      },
+      "attention": [
+        {
+          "node": "warn_conflicting_duplicates",
+          "status": "warn",
+          "failures": 117,
+          "message": "Got 117 results, configured to warn if != 0"
+        }
+      ]
+    }
+  }
+}
