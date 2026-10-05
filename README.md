@@ -1,6 +1,6 @@
 ## RTV Longitudinal Survey Pipeline (Databricks + dbt + Airflow)
 
-An end-to-end pipeline that takes Raising The Village's three-wave SurveyCTO household cohort (Baseline, Year 1, Year 2) from raw CSV exports to a tested, dimensional **Gold layer on Databricks Unity Catalog**. It also includes a dashboard for field operations and program monitoring. **dbt** handles transformation and testing, **Apache Airflow** handles orchestration, and Bronze lands as **append-only Delta tables**.
+An end-to-end pipeline that takes RTV's three-wave SurveyCTO household cohort (Baseline, Year 1, Year 2) from raw CSV exports to a tested, dimensional **Gold layer on Databricks Unity Catalog**. It also includes a dashboard for field operations and program monitoring. **dbt** handles transformation and testing, **Apache Airflow** handles orchestration, and Bronze lands as **append-only Delta tables**.
 
 ### Table of Contents
 
