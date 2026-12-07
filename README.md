@@ -2,34 +2,6 @@
 
 An end-to-end pipeline that takes RTV's three-wave SurveyCTO household cohort (Baseline, Year 1, Year 2) from raw CSV exports to a tested, dimensional **Gold layer on Databricks Unity Catalog**. It also includes a dashboard for field operations and program monitoring. **dbt** handles transformation and testing, **Apache Airflow** handles orchestration, and Bronze lands as **append-only Delta tables**.
 
-### Table of Contents
-
-- [RTV Longitudinal Survey Pipeline (Databricks + dbt + Airflow)](#rtv-longitudinal-survey-pipeline-databricks--dbt--airflow)
-  - [Table of Contents](#table-of-contents)
-  - [Project Overview](#project-overview)
-  - [Project Requirements](#project-requirements)
-    - [Objective](#objective)
-    - [Business Rules](#business-rules)
-    - [Specifications](#specifications)
-  - [Data Architecture](#data-architecture)
-    - [Technology Stack](#technology-stack)
-  - [Getting Started](#getting-started)
-    - [Prerequisites](#prerequisites)
-    - [Setup Steps](#setup-steps)
-  - [Data Loading Pipeline](#data-loading-pipeline)
-    - [Bronze (raw, immutable)](#bronze-raw-immutable)
-    - [Silver (conformed)](#silver-conformed)
-    - [Gold (dimensional)](#gold-dimensional)
-  - [Orchestration](#orchestration)
-  - [Dashboard](#dashboard)
-  - [Data Quality Checks](#data-quality-checks)
-  - [Repository Layout](#repository-layout)
-  - [Troubleshooting](#troubleshooting)
-
-Further reading: [ARCHITECTURE.md](ARCHITECTURE.md) (design rationale, grains, dedup, metrics) · [docs/DATA_QUALITY.md](docs/DATA_QUALITY.md) (profiling findings) · [SUBMISSION.md](SUBMISSION.md)
-
----
-
 ### Project Overview
 
 This project involves:
