@@ -6,7 +6,7 @@
 | Commit SHA to evaluate | `https://github.com/nasser-kiti/rtv-assessment/commit/7c6b730e0a03f2ae8e871fb514e46b852d83dbaf` |
 | Hours spent | `5:00` |
 | Stack | Databricks (Unity Catalog, Volumes, Delta) · dbt Core + dbt-databricks · Airflow 3 · Streamlit |
-| AI assistance | `I used to analyse the the forms to help me understand the HTML forms, troubleshoot failed package resolutions for the dbt-databricks connection and dag failures, evaluatie and write tests, map out repository structure and translate findings into respetive documentation` |
+| AI assistance | `I used it to analyse the forms to help me understand the HTML forms, troubleshoot failed package resolutions for the dbt-databricks connection and DAG failures, evaluate and write tests, map out repository structure and translate findings into respective documentation` |
 
 ## How to evaluate
 
